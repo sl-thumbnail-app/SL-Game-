@@ -1,0 +1,29 @@
+using UnityEngine;
+
+public class PlayerController : MonoBehaviour
+{
+    public float forwardSpeed = 10f;
+    public float laneDistance = 3f;
+    private int desiredLane = 1;
+
+    void Update()
+    {
+        transform.Translate(Vector3.forward * forwardSpeed * Time.deltaTime);
+
+        if (Input.GetKeyDown(KeyCode.LeftArrow))
+            desiredLane--;
+        if (Input.GetKeyDown(KeyCode.RightArrow))
+            desiredLane++;
+
+        desiredLane = Mathf.Clamp(desiredLane, 0, 2);
+
+        Vector3 targetPosition = transform.position.z * Vector3.forward;
+
+        if (desiredLane == 0)
+            targetPosition += Vector3.left * laneDistance;
+        else if (desiredLane == 2)
+            targetPosition += Vector3.right * laneDistance;
+
+        transform.position = Vector3.Lerp(transform.position, targetPosition, 10 * Time.deltaTime);
+    }
+}
